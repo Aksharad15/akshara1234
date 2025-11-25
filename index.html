@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CLUSTERS UPCYCLING — Textile Waste Manager (No-Node Version)</title>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respun - Upcycling Website</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* --- HERO SLIDER STYLING --- */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px 30px;
+      border-radius: 10px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8em;
+      margin: 0;
+    }
+
+    .hero-text p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    /* Optional navigation dots for hero */
+    .hero-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+
+    .hero-dots span {
+      width: 12px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .hero-dots .active {
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+  <div class="nav-left">
+    <img src="logo.jpeg" alt="Cluster Upcycling Logo" class="logo circular-logo">
+    <span class="site-name">CLUSTER UPCYCLING</span>
+  </div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a class="active" href="active.html">Home</a></li>
+        <li><a href="vision.html">Vision</a></li>
+        <li><a href="Upload.html">Upload</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact us.html">Contact us</a></li>
+      </ul>
+    </div>
+  </nav>
+<style>
+  /* (Existing CSS remains unchanged) */
+  :root{
+  --bg1: #ccfab4;        /* Light pink */
+  --bg2: #87d283;        /* Light blue */
+  --ink: #0f172a;        /* Deep navy text */
+  --muted: #6b7280;      /* Muted gray */
+  
+  --brand: #34a341;       /* Bright purple */
+  --brand-700: #1e8370;   /* Deep purple */
+  
+  --ring: #487b42;        /* Purple highlight */
+  --card: #ffffff;        /* White */
+  --border: #64e56a;      
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    color:var(--ink);
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  }
+  .container { max-width:100%; width:100%; margin:0 auto; padding:0 24px; }
+  header.sticky {
+    position: sticky; top:0; z-index:30;
+    backdrop-filter: blur(8px); background: rgba(255,255,255,.7);
+    border-bottom:1px solid var(--border);
+  }
+  .row { display:flex; align-items:center; gap:12px; }
+  .title { font-weight:600;font-size: clamp(25px, 3vw, 35px);
+; margin:0; }
+  .subtle { color:var(--muted); font-size:12px; }
+  .btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:10px 14px; border-radius:14px; border:1px solid #e5e7eb; background:#fff; cursor:pointer;
+  }
+  .btn:hover{ background:#f8fafc;}
+  .btn.primary { background: var(--brand); color:#fff; border-color: transparent; }
+  .btn.primary:hover { background: var(--brand-700);}
+  .btn[disabled]{ opacity:.5; cursor:not-allowed; }
+  main.grid { display:grid; gap:16px; grid-template-columns: 1fr; padding:16px;}
+  @media (min-width: 900px){ main.grid{ grid-template-columns: 1fr 2fr; } }
+  .card { background:var(--card); border:1px solid #e5e7eb; border-radius:16px; box-shadow:0 1px 8px rgba(0,0,0,.04); padding:20px; }
+  .chip { font-size:11px; border:1px solid #e5e7eb; padding:2px 8px; border-radius:999px; background:#f8fafc; }
+  .progress{ height:8px; background:#f1f5f9; border-radius:999px; overflow:hidden; }
+  .progress > div{ height:100%; background:var(--brand); width:0%; transition: width .3s ease; }
+  ul.clean{ list-style:none; margin:0; padding:0; }
+  li.item{ display:flex; align-items:flex-start; gap:12px; padding:12px 0; border-top:1px solid #f1f5f9;}
+  li.item:first-child{ border-top:0; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:24px; }
+  .modal-wrap{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50; }
+  .modal-wrap.open{ display:flex; }
+  .backdrop{ position:absolute; inset:0; background:rgba(0,0,0,.4); }
+ .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: white;
+  z-index: 9999;
+  overflow-y: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+  .modal .head{ display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid #f1f5f9; font-weight:600;}
+  .grid2{ display:grid; gap:16px; grid-template-columns: 1fr; padding:16px;}
+  @media (min-width:800px){ .grid2{ grid-template-columns: 1fr 1fr; } }
+  label{ display:block; font-size:13px; font-weight:600; margin-top:8px;}
+  select, input, textarea{
+    width:100%; padding:10px 12px; border-radius:12px; border:1px solid #e5e7eb; background:#fff; font:inherit;
+  }
+  textarea{ resize:vertical; }
+  .hint{ font-size:12px; color:var(--muted); }
+  .soft{ background:#f8fafc; border:1px solid #e5e7eb; border-radius:14px; padding:12px; }
+  .good{ background:#ecfeff; border:1px solid #bae6fd; }
+  .brand-soft{ background:#ecfdf5; border:1px solid var(--ring); }
+  .gridideas{ display:grid; gap:12px; grid-template-columns: 1fr; }
+  @media (min-width:900px){ .gridideas{ grid-template-columns: 1fr 1fr; } }
+  .corner{ aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; background:#00000010; border:1px dashed #cbd5e1; border-radius:14px; overflow:hidden;}
+  .corner video, .corner img{ width:100%; height:100%; object-fit:cover; }
+  .coins{ font-size:40px; font-weight:800; line-height:1; }
+  .muted{ color:var(--muted); }
+  .row-between{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+  .badge{ color:#20a27d; font-weight:700; }
+  .close-x{ width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; }
+  .close-x:hover{ background:#f1f5f9; }
+  .code{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:2px; }
+  .icons svg{ width:24px; height:24px; }
+  .iconbox{ display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:12px; background:#d1fae5; }
+</style>
+</head>
+<body>
+  <!-- SVG icons and header -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <!-- (SVG definitions unchanged) -->
+      <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M4 7l2-3 3 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4a8 8 0 0 1 10 2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 17l-2 3-3-2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 20a8 8 0 0 1-10-2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 13l3 0" stroke="currentColor" stroke-width="2"/><path d="M17 11l3 0" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2" stroke="currentColor" fill="none" stroke-width="2"/><path d="M12 8v13M3 12h18" stroke="currentColor" stroke-width="2"/><path d="M7 8c-1.5 0-2.5-1-2.5-2S5.5 3 7 4c3 2 2 4 2 4zm10 0c1.5 0 2.5-1 2.5-2S18.5 3 17 4c-3 2-2 4-2 4z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M9 17h6v2H9z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 4h8v4a4 4 0 0 1-8 0z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 6h3v2a3 3 0 0 1-3-3zM20 6h-3v2a3 3 0 0 0 3-3z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 10v6M12 7h.01" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 7l2-2h2l2 2" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="3.5" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12.5l3 3 5-6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+      <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M9 4l3 2 3-2 4 3-2 3-2-1v11H8V9L6 10 4 7z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v6l4 2" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+    </defs>
+  </svg>
+
+  <main class="grid container">
+    <!-- Left column -->
+    <section>
+      <div class="card" id="pointsCard">
+        <div class="row" style="gap:10px">
+          <svg class="icons" style="width:75px;height:75px;"><use href="#i-trophy"/></svg>
+          <h2 style="margin:0;font-size:28px;font-weight:600">Your Coins</h2>
+        </div>
+        <div class="row-between" style="margin-top:16px">
+          <div>
+            <div class="coins" id="coinsValue">0</div>
+            <div class="subtle" id="nextRewardText">20 to next reward</div>
+          </div>
+          <svg class="icons" style="width:40px;height:40px"><use href="#i-gift"/></svg>
+        </div>
+        <div class="progress" style="margin-top:12px"><div id="bar" style="width:0%"></div></div>
+        <div class="row" style="margin-top:12px; gap:8px">
+          <button id="btnScan" class="btn primary"><svg class="icons"><use href="#i-camera"/></svg> Scan / Add Cloth</button>
+          <button id="btnRedeem" class="btn"><svg class="icons"><use href="#i-gift"/></svg> Redeem (20)</button>
+        </div>
+        <div class="subtle" style="margin-top:8px">1 coin per item. Redeem every 20 coins for a discount voucher at Myntra and Ikea.</div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="gap:10px; margin-bottom:8px">
+          <svg class="icons" style="width:32px;height:65px"><use href="#i-recycle"/></svg>
+          <h2 style="margin:0;font-size:27px;font-weight:600">In Collaboration with MYNTRA and IKEA </h2>
+        </div>
+        <div class="hint"><p style="font-size:18px;"> “With Myntra, we’re redefining fashion every day — bringing unique style, quality, and innovation to our community.”</p>  
+
+  <p style="font-size:18px;">“With IKEA, we’re bringing comfort, design, and sustainability to our community — where comfort meets creativity.”</p></div>
+        <ul style="margin:10px 0 0 18px; color:#334155; font-size:14px">
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right column -->
+    <section>
+      <div class="card" id="itemsCard">
+        <div class="row" style="gap:10px; margin-bottom:8px">
+          <svg class="icons" style="width:32px;height:65px"><use href="#i-clock"/></svg>
+          <h2 style="margin:0;font-size:25px;font-weight:600">Recent Items</h2>
+        </div>
+        <div id="emptyItems" class="hint">No items yet. Scan or add your first textile to earn coins.</div>
+        <ul id="itemsList" class="clean"></ul>
+      </div>
+
+      <div class="card" id="recoCard">
+        <div class="row" style="gap:10px; margin-bottom:8px">
+          <svg class="icons" style="width:32px;height:65px"><use href="#i-spark"/></svg>
+          <h2 id="recoTitle" style="margin:0;font-size:18px;font-weight:700">Upcycling Recommendations</h2>
+        </div>
+        <div id="recoEmpty" class="hint">Add an item to see tailored upcycling ideas.</div>
+        <div id="ideasWrap" class="gridideas" style="display:none"></div>
+        <div id="eolGuide" class="brand-soft" style="margin-top:12px; display:none;">
+          <div style="font-weight:700; margin-bottom:6px">End-of-life guidance</div>
+          <ul style="margin:0 0 0 18px; padding:0 0 12px 0; color:#334155; font-size:14px">
+            <li id="gRepair"></li>
+            <li id="gDonate"></li>
+            <li id="gRecycle"></li>
+            <li id="gCaution"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Built for upcycling drives • Stores progress locally • Customize rewards and ideas in code</footer>
+
+  <!-- Modals (Scanner, Redeem, Info) -->
+  <div id="scannerModal" class="modal-wrap" aria-hidden="true">
+    <div class="backdrop" data-close="scanner"></div>
+    <div class="modal">
+      <div class="head">
+        <div class="row"><svg class="icons"><use href="#i-scan"/></svg> Scan / Add Cloth</div>
+        <button class="close-x" data-close="scanner"><svg class="icons"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="corner" id="camSlot">
+            <div class="hint" id="camFallback">Camera not available. You can still add items manually.</div>
+            <video id="video" playsinline></video>
+            <img id="snapshot" alt="captured" style="display:none" />
+          </div>
+          <canvas id="canvas" style="display:none"></canvas>
+          <div class="row" style="gap:8px; margin-top:8px">
+            <button id="btnCapture" class="btn primary"><svg class="icons"><use href="#i-camera"/></svg> Capture</button>
+            <button id="btnResetCap" class="btn">Reset</button>
+          </div>
+          <div class="hint" style="margin-top:6px">Tip: capture the garment flat in good light. This demo does not auto-detect type; choose it below.</div>
+        </div>
+        <div>
+          <label>Cloth type</label>
+          <select id="fType"></select>
+
+          <label>Material</label>
+          <select id="fMaterial"></select>
+
+          <label>Condition</label>
+          <select id="fCondition">
+            <option>Excellent</option><option>Good</option><option>Worn</option><option>Damaged</option>
+          </select>
+
+          <label>Approx. Weight (grams)</label>
+          <input id="fWeight" type="number" min="0" placeholder="e.g., 250"/>
+
+          <label>Notes</label>
+          <textarea id="fNotes" rows="3" placeholder="e.g., missing button, stained collar"></textarea>
+          <label>Address</label>
+<textarea id="fAddress" placeholder="Enter your address" required></textarea>
+          <button id="btnAddItem" class="btn primary" style="width:100%; margin-top:10px">
+            <svg class="icons" style="width:45px;height:65px"><use href="#i-check"/></svg> Add Item (+1 coin)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="redeemModal" class="modal-wrap" aria-hidden="true">
+    <div class="backdrop" data-close="redeem"></div>
+    <div class="modal">
+      <div class="head">
+        <div class="row"><svg class="icons"><use href="#i-gift"/></svg> Redeem Reward</div>
+        <button class="close-x" data-close="redeem"><svg class="icons"><use href="#i-x"/></svg></button>
+      </div>
+      <div style="padding:16px">
+        <div id="redeemBlock"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal-wrap" aria-hidden="true">
+    <div class="backdrop" data-close="info"></div>
+    <div class="modal">
+      <div class="head">
+        <div class="row"><svg class="icons"><use href="#i-info"/></svg> Program Info</div>
+        <button class="close-x" data-close="info"><svg class="icons"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="grid2">
+        <div class="soft">
+          <div style="font-weight:700;margin-bottom:6px">How coins work</div>
+          <ul style="margin:0 0 0 18px; color:#334155; font-size:14px">
+            <li>+1 coin for each textile item logged.</li>
+            <li>At 20 coins, redeem for a Discount voucher code.</li>
+            <li>Progress is stored on your device.</li>
+          </ul>
+        </div>
+        <div class="soft">
+          <div style="font-weight:700;margin-bottom:6px">What counts?</div>
+          <ul style="margin:0 0 0 18px; color:#334155; font-size:14px">
+            <li>Garments (shirts, jeans, sarees, hoodies, etc.)</li>
+            <li>Home textiles (towels, sheets) — choose “Other Textile”.</li>
+            <li>Damaged items still count; try upcycling first.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ---------- Data & Helpers ---------- */
+const lsKey = "upcycling-coins-v1";
+const loadState = () => {
+  try { const raw = localStorage.getItem(lsKey); return raw ? JSON.parse(raw) : null; } catch { return null; }
+};
+const saveState = (s) => localStorage.setItem(lsKey, JSON.stringify(s));
+
+const CLOTH_TYPES = [
+  { id: "tshirt", label: "T-Shirt", material: ["Cotton", "Polyester", "Blend"], ideas: ["Tote bag", "Plant hanger", "Braided rug", "Cleaning rags"] },
+  { id: "jeans", label: "Jeans / Denim", material: ["Denim"], ideas: ["Denim pouch", "Patchwork quilt", "Coasters", "Apron"] },
+  { id: "shirt", label: "Formal Shirt", material: ["Cotton", "Linen", "Blend"], ideas: ["Cushion cover", "Gift wrap (furoshiki)", "Headband", "Pocket organizers"] },
+  { id: "saree", label: "Saree / Dupatta", material: ["Silk", "Cotton", "Synthetic"], ideas: ["Curtains", "Table runner", "Scrunchies", "Quilt panels"] },
+  { id: "hoodie", label: "Hoodie / Sweatshirt", material: ["Fleece", "Cotton"], ideas: ["Pet bed stuffing", "Warm beanie", "Draft stopper", "Mop pads"] },
+  { id: "child", label: "Kids Wear", material: ["Cotton", "Blend"], ideas: ["Soft toys", "Patchwork art", "Mini tote"] },
+  { id: "towel", label: "Towel / Terry", material: ["Cotton Terry"], ideas: ["Bath mat", "Makeup pads", "Kitchen rags"] },
+  { id: "other", label: "Other Textile", material: ["Mixed"], ideas: ["Rag yarn", "Stuffing", "Patchwork"] },
+];
+
+const DISPOSAL_GUIDE = {
+  repair: "If wearable with minor issues, consider repair/alteration first.",
+  donate: "If clean and in good condition, donate locally (shelters, NGOs).",
+  recycle: "If beyond use, check municipal textile drop-off or retailer take-back bins.",
+  caution: "Avoid landfilling; textiles release microfibers and methane over time.",
+};
+
+function genVoucher(){
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s=""; for(let i=0;i<10;i++) s += alphabet[Math.floor(Math.random()*alphabet.length)];
+  return s;
+}
+
+/* ---------- App State ---------- */
+const initial = loadState() || { coins: 0, items: [], redemptions: [] };
+let coins = initial.coins;
+let items = initial.items;
+let redemptions = initial.redemptions;
+
+/* ---------- DOM Refs ---------- */
+const coinsValue = document.getElementById("coinsValue");
+const nextRewardText = document.getElementById("nextRewardText");
+const bar = document.getElementById("bar");
+const btnScan = document.getElementById("btnScan");
+const btnRedeem = document.getElementById("btnRedeem");
+const btnInfo = document.getElementById("btnInfo");
+const itemsList = document.getElementById("itemsList");
+const emptyItems = document.getElementById("emptyItems");
+const recoTitle = document.getElementById("recoTitle");
+const ideasWrap = document.getElementById("ideasWrap");
+const recoEmpty = document.getElementById("recoEmpty");
+const eolGuide = document.getElementById("eolGuide");
+const gRepair = document.getElementById("gRepair");
+const gDonate = document.getElementById("gDonate");
+const gRecycle = document.getElementById("gRecycle");
+const gCaution = document.getElementById("gCaution");
+
+/* ---------- Modal utils ---------- */
+const modals = {
+  scanner: document.getElementById("scannerModal"),
+  redeem: document.getElementById("redeemModal"),
+  info: document.getElementById("infoModal"),
+};
+document.body.addEventListener("click",(e)=>{
+  const close = e.target.closest("[data-close]");
+  if(close){
+    const which = close.getAttribute("data-close");
+    closeModal(which);
+  }
+});
+function openModal(name){ modals[name].classList.add("open"); }
+function closeModal(name){ modals[name].classList.remove("open"); }
+
+/* ---------- Render ---------- */
+function renderCoins(){
+  coinsValue.textContent = coins.toString();
+  const next = 20 - (coins % 20 || 0);
+  nextRewardText.textContent = `${next === 20 && coins > 0 ? 0 : next} to next reward`;
+  const pct = Math.min(100, Math.round((coins % 20) / 20 * 100));
+  bar.style.width = pct + "%";
+  btnRedeem.disabled = coins < 20;
+}
+function renderItems(){
+  itemsList.innerHTML = "";
+  if(items.length === 0){
+    emptyItems.style.display = "";
+    return;
+  }
+  emptyItems.style.display = "none";
+  items.forEach(it=>{
+    const li = document.createElement("li");
+    li.className = "item";
+    li.innerHTML = `
+      <span class="iconbox" style="width:32px;height:32px"><svg class="icons"><use href="#i-shirt"/></svg></span>
+      <div style="flex:1">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center">
+          <span style="font-weight:600">${it.typeLabel}</span>
+          <span class="chip">${it.material}</span>
+          ${it.condition ? `<span class="chip">${it.condition}</span>` : ""}
+          ${it.weight ? `<span class="chip">${it.weight} g</span>` : ""}
+        </div>
+        ${it.notes ? `<div class="hint" style="margin-top:4px">${escapeHTML(it.notes)}</div>` : ""}
+        <div class="subtle" style="margin-top:4px">Added ${new Date(it.date).toLocaleString()}</div>
+      </div>
+      <div class="badge">+1</div>
+    `;
+    itemsList.appendChild(li);
+  });
+}
+function renderRecs(){
+  if(items.length === 0){
+    recoTitle.textContent = "Upcycling Recommendations";
+    ideasWrap.style.display = "none";
+    eolGuide.style.display = "none";
+    recoEmpty.style.display = "";
+    return;
+  }
+  const latest = items[0];
+  const base = CLOTH_TYPES.find(c=>c.id===latest.type) || CLOTH_TYPES.find(c=>c.id==="other");
+  recoTitle.textContent = `Upcycling Ideas for ${latest.typeLabel}`;
+  ideasWrap.innerHTML = "";
+  base.ideas.forEach(idea=>{
+    const d = document.createElement("div");
+    d.className = "soft";
+    d.innerHTML = `<div style="font-weight:600">${idea}</div>
+      <div class="hint" style="margin-top:4px">Use safe scissors and sturdy thread; wash and dry fabric first. Consider patchwork to cover stains or wear.</div>`;
+    ideasWrap.appendChild(d);
+  });
+  gRepair.textContent = DISPOSAL_GUIDE.repair;
+  gDonate.textContent = DISPOSAL_GUIDE.donate;
+  gRecycle.textContent = DISPOSAL_GUIDE.recycle;
+  gCaution.textContent = DISPOSAL_GUIDE.caution;
+
+  recoEmpty.style.display = "none";
+  ideasWrap.style.display = "";
+  eolGuide.style.display = "";
+}
+function renderAll(){
+  renderCoins();
+  renderItems();
+  renderRecs();
+  saveState({ coins, items, redemptions });
+}
+
+/* ---------- Scanner Modal Logic ---------- */
+const videoEl = document.getElementById("video");
+const canvasEl = document.getElementById("canvas");
+const snapshotEl = document.getElementById("snapshot");
+const camFallback = document.getElementById("camFallback");
+const btnCapture = document.getElementById("btnCapture");
+const btnResetCap = document.getElementById("btnResetCap");
+const fType = document.getElementById("fType");
+const fMaterial = document.getElementById("fMaterial");
+const fCondition = document.getElementById("fCondition");
+const fWeight = document.getElementById("fWeight");
+const fNotes = document.getElementById("fNotes");
+const btnAddItem = document.getElementById("btnAddItem");
+const fAddress = document.getElementById("fAddress");
+// Disable button initially
+btnAddItem.disabled = true;
+
+// Enable/disable button based on address input
+fAddress.addEventListener("input", () => {
+  btnAddItem.disabled = fAddress.value.trim().length === 0;
+});
+let stream = null;
+let form = { type: "tshirt", material: "Cotton", condition: "Good", weight: "", notes: ""};
+
+function populateTypes(){
+  fType.innerHTML = CLOTH_TYPES.map(t=>`<option value="${t.id}">${t.label}</option>`).join("");
+  fType.value = form.type;
+  populateMaterials();
+}
+function populateMaterials(){
+  const sel = CLOTH_TYPES.find(c=>c.id===fType.value) || CLOTH_TYPES[0];
+  fMaterial.innerHTML = sel.material.map(m=>`<option>${m}</option>`).join("");
+  fMaterial.value = sel.material[0];
+}
+fType.addEventListener("change", ()=>{ populateMaterials(); });
+
+async function startCamera(){
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio:false });
+    videoEl.srcObject = stream;
+    await videoEl.play();
+    camFallback.style.display = "none";
+    videoEl.style.display = "";
+  }catch(e){
+    camFallback.style.display = "";
+    videoEl.style.display = "none";
+  }
+}
+function stopCamera(){
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream = null; }
+  videoEl.pause(); videoEl.srcObject = null;
+}
+
+btnCapture.addEventListener("click", ()=>{
+  if(!videoEl || videoEl.style.display==="none") return;
+  canvasEl.width = videoEl.videoWidth; canvasEl.height = videoEl.videoHeight;
+  const ctx = canvasEl.getContext("2d");
+  ctx.drawImage(videoEl, 0, 0);
+  const dataUrl = canvasEl.toDataURL("image/png");
+  snapshotEl.src = dataUrl;
+  snapshotEl.style.display = "";
+  videoEl.style.display = "none";
+});
+
+btnResetCap.addEventListener("click", ()=>{
+  snapshotEl.src = ""; snapshotEl.style.display = "none";
+  if(stream){ videoEl.style.display = ""; }
+});
+btnAddItem.addEventListener("click", () => {
+  if (!fAddress.value.trim()) {
+    alert("⚠️ Please enter an address before adding the item.");
+    fAddress.focus();
+    return;
+  }
+
+  const entry = {
+    type: fType.value,
+    typeLabel: (CLOTH_TYPES.find(c => c.id === fType.value) || { label: fType.value }).label,
+    material: fMaterial.value,
+    condition: fCondition.value,
+    weight: fWeight.value,
+    notes: fNotes.value,
+    address: fAddress.value.trim(),
+    date: new Date().toISOString()
+  };
+
+  items = [entry, ...items];
+  coins += 1;
+  closeModal("scanner");
+  stopCamera();
+  renderAll();
+  // Reset form fields
+  fWeight.value = "";
+  fNotes.value = "";
+  fAddress.value = "";  // <-- reset new field
+  snapshotEl.src = "";
+  snapshotEl.style.display = "none";
+});
+/* ---------- Redeem Modal Logic ---------- */
+const redeemBlock = document.getElementById("redeemBlock");
+function renderRedeem(){
+  if(coins < 20){
+    redeemBlock.innerHTML = `<div class="soft">You need 20 coins to redeem. Current: <b>${coins}</b></div>`;
+    return;
+  }
+  const code = genVoucher();
+  redeemBlock.innerHTML = `
+    <div class="brand-soft row-between" style="padding:12px">
+      <div>
+        <div class="hint">Your Discount voucher code</div>
+        <div class="code" style="font-size:22px; font-weight:800">${code}</div>
+      </div>
+      <svg class="icons" style="width:36px;height:36px"><use href="#i-gift"/></svg>
+    </div>
+    <div class="hint" style="margin-top:8px; color:red; font-size:18px; font-weight:bold;">
+  NOTE: Please separate the GOOD and BAD Quality clothes before pickup
+</div>
+    <button id="confirmRedeem" class="btn primary" style="width:100%; margin-top:10px">Confirm Redeem (−20 coins)</button>
+  `;
+      document.getElementById("confirmRedeem").addEventListener("click", ()=>{
+  coins -= 20;
+  redemptions = [{ code, date: new Date().toISOString() }, ...redemptions];
+  
+  // 🔥 Clear all recent items after redeem
+  items = [];
+
+  closeModal("redeem");
+  renderAll();
+}, { once:true });
+
+}
+
+/* ---------- Events ---------- */
+btnScan.addEventListener("click", ()=>{
+  openModal("scanner");
+  populateTypes();
+  startCamera();
+});
+btnRedeem.addEventListener("click", ()=>{
+  openModal("redeem");
+  renderRedeem();
+});
+btnInfo.addEventListener("click", ()=> openModal("info"));
+
+/* Close on backdrop click */
+Object.values(modals).forEach(m=>{
+  m.querySelector(".backdrop").addEventListener("click", ()=>{
+    if(m===modals.scanner) stopCamera();
+    m.classList.remove("open");
+  });
+});
+
+/* Escape to close */
+document.addEventListener("keydown",(e)=>{
+  if(e.key==="Escape"){
+    const open = Object.values(modals).find(m=>m.classList.contains("open"));
+    if(open){
+      if(open===modals.scanner) stopCamera();
+      open.classList.remove("open");
+    }
+  }
+});
+
+/* ---------- Utils ---------- */
+function escapeHTML(s){
+  return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ---------- Boot ---------- */
+renderAll();
+</script>
+<section class="collaboration">
+    <h2>Our Collaborations</h2>
+    <p class="collab-text">
+      We proudly collaborate with leading sustainable fashion and recycling companies to promote upcycling and eco-conscious living.
+    </p>
+
+    <div class="collab-logos">
+      <div class="logo-card">
+        <a href="https://www.acclimited.com/" target="_blank">
+          <img src="acc.jpeg" alt="ACC Logo">
+        </a>
+      </div>
+
+      <div class="logo-card">
+        <a href="https://www.ultratechcement.com/" target="_blank">
+          <img src="ultra.jpeg" alt="UltraTech Logo">
+        </a>
+      </div>
+
+      <div class="logo-card">
+        <a href="https://www2.hm.com/" target="_blank">
+          <img src="hnm.jpeg" alt="H&M Logo">
+        </a>
+      </div>
+
+      <div class="logo-card">
+        <a href="https://www.ikea.com" target="_blank">
+          <img src="ikea.jpeg" alt="IKEA Logo">
+        </a>
+      </div>
+
+      <div class="logo-card">
+        <a href="https://www.myntra.com" target="_blank">
+          <img src="myntra.jpeg" alt="Myntra Logo">
+        </a>
+      </div>
+    </div>
+<footer role="contentinfo" aria-label="Site footer">
+  <div class="footer-top">
+    <a class="brand" href="/" aria-label="Go to Home">
+      <img src="logo.jpeg" alt="Cluster Upcycling logo">
+      <div>
+        <h3>Cluster Upcycling</h3>
+        <span class="tagline">Turning waste into worth 🌱</span>
+      </div>
+    </a>
+
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <h4>Quick Links</h4>
+      <a href="active.html" aria-label="Home">Home</a>
+      <a href="vision.html" aria-label="Vision">Vision</a>
+      <a href="upload.html" aria-label="Upload">Upload</a>
+      <a href="about.html" aria-label="About">About</a>
+      <a href="contact us.html" aria-label="Contact Us">Contact Us</a>
+    </nav>
+
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <p>Email: <a href="mailto:support@clusterupcycling.com">support@clusterupcycling.com</a></p>
+      <p>Phone: <a href="tel:+91XXXXXXXXXX">+91-XXXX-XXX-XXX</a></p>
+      <p>Address: Cluster Upcycling Studio, Kochi, Kerala, India</p>
+    </div>
+
+    <div class="social" aria-label="Follow us">
+      <h4>Follow Us</h4>
+      <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+        <img src="instagram.svg" alt="Instagram icon">
+      </a>
+      <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+        <img src="facebook.svg" alt="Facebook icon">
+      </a>
+      <a href="https://pinterest.com" target="_blank" aria-label="Pinterest">
+        <img src="pinterest.svg" alt="Pinterest icon">
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Cluster Upcycling — Crafting a Sustainable Future ♻️</p>
+    <div class="legal">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/returns">Returns</a>
+    </div>
+  </div>
+</footer>
+  </section>
+</body>
+</html>

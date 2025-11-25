@@ -1,0 +1,286 @@
+.navbar {
+  width: 100%;
+  background-color: #2e7d32; /* Dark green */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+
+  position: sticky;   /* 👈 makes it sticky */
+  top: 0;             /* 👈 sticks to the top */
+  z-index: 1000;      /* 👈 ensures it stays above other content */
+}
+.circular-logo {
+  width: 60px;              /* adjust size as needed */
+  height: 60px;
+  border-radius: 50%;       /* makes it perfectly circular */
+  border: 2px solid #a2e6b0; /* adds a soft eco-green border like footer */
+  object-fit: cover;        /* ensures the image fills the circle properly */
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25); /* subtle shadow for elegance */
+}
+
+/* Optional: align logo and site name neatly */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #f2f9f5; /* dark green to match footer theme */
+}
+/* Right section (navigation links) */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  font-size: 30px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  padding: 8px 16px;   /* 👈 Add this line */
+  display: inline-block; 
+}
+/* Highlight active link */
+/* Base link styling */
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  padding: 8px 16px;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+
+/* Create a short underline using ::after */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;                   /* hidden by default */
+  height: 3px;
+  background-color: #c8e6c9;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Active & Hover — show shorter underline */
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  width: 40%;                 /* 👈 Change this value (e.g., 30% for smaller underline) */
+}
+
+/* Optional hover color */
+.nav-links a:hover {
+  color: #c8e6c9;
+}
+
+/* Responsive for mobile screens */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+  }
+}
+footer {
+  background: linear-gradient(135deg, #0d2818 0%, #1a3a29 60%, #0f1e16 100%);
+  color: #eafaf1;
+  padding: 50px 30px 25px;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+}
+
+/* Layout for top section */
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+/* Brand Section */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #eafaf1;
+}
+
+.brand img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #a2e6b0;
+}
+
+.brand h3 {
+  font-size: 20px;
+  margin: 0;
+  color: #a2e6b0;
+}
+
+.tagline {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Footer Nav */
+.footer-nav h4,
+.footer-contact h4,
+.social h4 {
+  font-size: 16px;
+  color: #a2e6b0;
+  margin-bottom: 10px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-nav a {
+  color: #eafaf1;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: all 0.3s ease;
+  font-size: 15px;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+  color: #a2e6b0;
+  transform: translateX(4px);
+}
+
+/* Contact Info */
+.footer-contact p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.footer-contact a {
+  color: #c5ffd7;
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  text-decoration: underline;
+  color: #a2e6b0;
+}
+
+/* Social Media */
+.social a {
+  display: inline-block;
+  margin-right: 12px;
+  transition: transform 0.3s ease;
+}
+
+.social a:hover {
+  transform: scale(1.2);
+}
+
+.social img {
+  width: 26px;
+  height: 26px;
+  filter: brightness(0) invert(1);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid #3a5a46;
+  margin-top: 20px;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+.footer-bottom {
+  border-top: 1px solid #3a5a46;
+  margin-top: 20px;
+  padding-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* Legal Links */
+.legal {
+  display: flex;
+  gap: 16px;
+}
+
+.legal a {
+  color: #ebf2ee;
+  text-decoration: none;
+  font-size: 14px;
+  opacity: 0.9;
+  transition: 0.3s ease;
+}
+
+.legal a:hover {
+  opacity: 1;
+  color: #fafcfb;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  footer {
+    text-align: center;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
